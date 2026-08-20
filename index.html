@@ -1,0 +1,466 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>การเขียนโปรแกรมฐานข้อมูลด้วย MySQL</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #eef7ff;
+    color: #263238;
+}
+
+header {
+    background: linear-gradient(135deg, #0d47a1, #2196f3);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+header h1 {
+    margin: 0 0 15px;
+    font-size: 38px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav button {
+    border: none;
+    background: #e3f2fd;
+    color: #1565c0;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+nav button:hover,
+nav button.active {
+    background: #1565c0;
+    color: white;
+}
+
+.page {
+    display: none;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    color: #1565c0;
+    font-size: 30px;
+}
+
+h3 {
+    color: #1976d2;
+}
+
+p {
+    line-height: 1.9;
+}
+
+.hero {
+    text-align: center;
+}
+
+.database-icon {
+    font-size: 80px;
+}
+
+.info {
+    background: #e3f2fd;
+    border-left: 6px solid #1976d2;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    background: #f8fbff;
+    border: 1px solid #cfe8ff;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.step {
+    display: flex;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.number {
+    min-width: 45px;
+    height: 45px;
+    background: #1976d2;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+code {
+    display: block;
+    background: #263238;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    line-height: 1.8;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+.video {
+    background: #f5f9ff;
+    border: 2px dashed #64b5f6;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+video {
+    width: 100%;
+    max-width: 850px;
+    border-radius: 15px;
+    margin: 10px 0 35px;
+    background: black;
+}
+
+.video-title {
+    background: #e3f2fd;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+footer {
+    background: #0d47a1;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    line-height: 1.8;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .page {
+        margin: 20px 10px;
+        padding: 25px 20px;
+    }
+
+    nav button {
+        font-size: 13px;
+        padding: 10px 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>การเขียนโปรแกรมฐานข้อมูลด้วย MySQL</h1>
+    <p>เรียนรู้การสร้างและจัดการฐานข้อมูลเบื้องต้น</p>
+</header>
+
+<nav>
+    <button class="active" onclick="showPage('home', this)">หน้าแรก</button>
+    <button onclick="showPage('history', this)">ประวัติ MySQL</button>
+    <button onclick="showPage('steps', this)">ขั้นตอนการใช้งาน</button>
+    <button onclick="showPage('usage', this)">การใช้โปรแกรม</button>
+    <button onclick="showPage('video', this)">วิดีโอ</button>
+</nav>
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="database-icon">🗄️</div>
+
+        <h2>MySQL คืออะไร?</h2>
+
+        <p>
+            MySQL คือระบบจัดการฐานข้อมูลแบบเชิงสัมพันธ์
+            หรือ Relational Database Management System (RDBMS)
+            ที่ใช้ภาษา SQL ในการจัดการข้อมูล
+        </p>
+
+        <div class="info">
+            <h3>จุดเด่นของ MySQL</h3>
+            <p>
+                MySQL สามารถจัดเก็บ ค้นหา เพิ่ม แก้ไข และลบข้อมูลได้
+                เหมาะสำหรับการพัฒนาเว็บไซต์และระบบสารสนเทศต่าง ๆ
+            </p>
+        </div>
+
+        <h3>จัดทำโดย</h3>
+
+        <p>
+            น.ส. วิภาวี ยืนยงค์<br>
+            ชั้น ม.6/6 เลขที่ 19<br>
+            ปีการศึกษา 2569
+        </p>
+
+    </div>
+
+</section>
+
+<section id="history" class="page">
+
+    <h2>📚 1. ประวัติการใช้โปรแกรม MySQL</h2>
+
+    <p>
+        MySQL เป็นระบบจัดการฐานข้อมูลที่เริ่มพัฒนาขึ้น
+        ในช่วงทศวรรษ 1990 โดยมีจุดประสงค์เพื่อใช้จัดเก็บ
+        และจัดการข้อมูลอย่างมีประสิทธิภาพ
+    </p>
+
+    <p>
+        MySQL เป็นฐานข้อมูลแบบเชิงสัมพันธ์
+        โดยข้อมูลจะถูกจัดเก็บในรูปแบบตาราง
+        และสามารถเชื่อมโยงข้อมูลระหว่างตารางได้
+    </p>
+
+    <p>
+        MySQL ได้รับความนิยมอย่างมากในการพัฒนาเว็บไซต์
+        และระบบสารสนเทศ เนื่องจากสามารถใช้งานร่วมกับ
+        ภาษาโปรแกรมต่าง ๆ ได้หลายภาษา
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🗃️ จัดเก็บข้อมูล</h3>
+            <p>ใช้จัดเก็บข้อมูลจำนวนมากอย่างเป็นระบบ</p>
+        </div>
+
+        <div class="card">
+            <h3>🌐 เว็บไซต์</h3>
+            <p>นิยมใช้ร่วมกับเว็บไซต์และระบบออนไลน์</p>
+        </div>
+
+        <div class="card">
+            <h3>⚡ ประสิทธิภาพ</h3>
+            <p>สามารถค้นหาและจัดการข้อมูลได้รวดเร็ว</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="steps" class="page">
+
+    <h2>📝 2. ขั้นตอนการใช้งาน MySQL</h2>
+
+    <div class="step">
+        <div class="number">1</div>
+        <div>
+            <h3>ติดตั้ง MySQL</h3>
+            <p>
+                ดาวน์โหลดและติดตั้ง MySQL หรือโปรแกรม
+                สำหรับจัดการฐานข้อมูล เช่น MySQL Workbench
+            </p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">2</div>
+        <div>
+            <h3>สร้างฐานข้อมูล</h3>
+            <p>สร้างฐานข้อมูลสำหรับเก็บข้อมูลของระบบ</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">3</div>
+        <div>
+            <h3>สร้างตาราง</h3>
+            <p>สร้างตารางและกำหนดฟิลด์ที่ต้องการจัดเก็บ</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">4</div>
+        <div>
+            <h3>เพิ่มข้อมูล</h3>
+            <p>เพิ่มข้อมูลลงในตารางโดยใช้คำสั่ง SQL</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="number">5</div>
+        <div>
+            <h3>จัดการข้อมูล</h3>
+            <p>สามารถค้นหา แก้ไข และลบข้อมูลได้</p>
+        </div>
+    </div>
+
+</section>
+
+<section id="usage" class="page">
+
+    <h2>💻 3. การใช้โปรแกรม MySQL</h2>
+
+    <p>
+        MySQL สามารถนำไปประยุกต์ใช้กับระบบต่าง ๆ
+        ได้หลายรูปแบบ เช่น
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🏫 ระบบโรงเรียน</h3>
+            <p>จัดเก็บข้อมูลนักเรียน ครู วิชาเรียน และผลการเรียน</p>
+        </div>
+
+        <div class="card">
+            <h3>🛒 ระบบร้านค้า</h3>
+            <p>จัดเก็บข้อมูลสินค้า ลูกค้า และรายการสั่งซื้อ</p>
+        </div>
+
+        <div class="card">
+            <h3>👤 ระบบสมาชิก</h3>
+            <p>จัดเก็บข้อมูลสมาชิกและข้อมูลการสมัคร</p>
+        </div>
+
+        <div class="card">
+            <h3>📦 ระบบคลังสินค้า</h3>
+            <p>จัดเก็บข้อมูลสินค้าและจำนวนสินค้า</p>
+        </div>
+
+    </div>
+
+    <h3>ตัวอย่างคำสั่ง SQL</h3>
+
+    <code>CREATE DATABASE school_db;
+
+CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT
+);
+
+INSERT INTO students
+VALUES (1, 'Somchai', 17);
+
+SELECT * FROM students;</code>
+
+</section>
+
+<section id="video" class="page">
+
+    <h2>🎬 4. วิดีโอการสร้างฐานข้อมูล MySQL</h2>
+
+    <p>
+        วิดีโอประกอบการเรียนรู้เรื่องการเขียนโปรแกรมฐานข้อมูลด้วย MySQL
+    </p>
+
+    <div class="video">
+
+        <div class="video-title">
+            <h3>🎬 วิดีโอที่ 1</h3>
+        </div>
+
+        <video controls>
+            <source src="clip1.mp4" type="video/mp4">
+            เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+        </video>
+
+        <div class="video-title">
+            <h3>🎬 วิดีโอที่ 2</h3>
+        </div>
+
+        <video controls>
+            <source src="clip2.mp4" type="video/mp4">
+            เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+        </video>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>การเขียนโปรแกรมฐานข้อมูลด้วย MySQL</p>
+
+    <p>
+        จัดทำโดย น.ส. วิภาวี ยืนยงค์
+        ม.6/6 เลขที่ 19
+    </p>
+
+    <p>โรงเรียนท่าเรือ “นิตยานุกูล” | ปีการศึกษา 2569</p>
+
+</footer>
+
+<script>
+
+function showPage(pageId, button) {
+
+    const pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    const buttons = document.querySelectorAll('nav button');
+
+    buttons.forEach(function(btn) {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+</script>
+
+</body>
+</html>
